@@ -129,5 +129,6 @@
  "p_124": "Touchez le nouveau monde. Il porte le nom de votre construction, avec <i>+2</i> à la fin si vous en avez ajouté deux. Pendant quelques secondes, au-dessus de la barre d'objets, s'affiche <b>Construction de ton monde…</b>, le temps que la zone se charge.",
  "see_125": "Vous devez voir : vos constructions juste devant vous (s'il y en a beaucoup, vous démarrez sur une petite plateforme surélevée). C'est le mode Créatif : volez autour et entrez dedans.",
  "oops_126": "<b>Les succès sont désactivés dans ce monde.</b> Les triches y sont activées, et Minecraft n'accorde aucun succès dans un monde avec triches. C'est le prix à payer, et c'est pour ça que vos propres mondes de survie ne sont jamais touchés. La méthode <b>Dans ton propre monde</b>, plus bas, demande au contraire d'activer les triches dans un de vos mondes, ce qui y désactive les succès pour de bon.",
- "lead_127": "<b>Dans ton propre monde :</b> la construction va dans un monde que vous avez déjà. Quelques étapes de plus : triches activées dans ce monde, puis une commande."
+ "lead_127": "<b>Dans ton propre monde :</b> la construction va dans un monde que vous avez déjà. Quelques étapes de plus : triches activées dans ce monde, puis une commande.",
+ "cap_063": "Le même chat sur un iPhone, tapé à la main : la barre oblique se trouve sous 123 sur le clavier."
 }
