@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Art resmini Minecraft'a koy — adım adım</title>
+<meta name="description" content="Block Art'taki bir resmi Minecraft'a nasıl taşırsın: resmin zaten içinde kurulu durduğu hazır bir dünya (Bedrock), Bedrock'ta kendi dünyan için bir eklenti (telefon, tablet, konsol, Windows) ya da Java için bir datapack (PC ve Mac). Her adım ekran görüntüsüyle.">
+<link rel="canonical" href="https://teamof3andd.com/blockart/export/tr/">
+<link rel="alternate" hreflang="en" href="https://teamof3andd.com/blockart/export/">
+<link rel="alternate" hreflang="uk" href="https://teamof3andd.com/blockart/export/uk/">
+<link rel="alternate" hreflang="de" href="https://teamof3andd.com/blockart/export/de/">
+<link rel="alternate" hreflang="es" href="https://teamof3andd.com/blockart/export/es/">
+<link rel="alternate" hreflang="fr" href="https://teamof3andd.com/blockart/export/fr/">
+<link rel="alternate" hreflang="it" href="https://teamof3andd.com/blockart/export/it/">
+<link rel="alternate" hreflang="ja" href="https://teamof3andd.com/blockart/export/ja/">
+<link rel="alternate" hreflang="ko" href="https://teamof3andd.com/blockart/export/ko/">
+<link rel="alternate" hreflang="pl" href="https://teamof3andd.com/blockart/export/pl/">
+<link rel="alternate" hreflang="pt" href="https://teamof3andd.com/blockart/export/pt/">
+<link rel="alternate" hreflang="ru" href="https://teamof3andd.com/blockart/export/ru/">
+<link rel="alternate" hreflang="tr" href="https://teamof3andd.com/blockart/export/tr/">
+<link rel="alternate" hreflang="vi" href="https://teamof3andd.com/blockart/export/vi/">
+<link rel="alternate" hreflang="zh-Hans" href="https://teamof3andd.com/blockart/export/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://teamof3andd.com/blockart/export/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://teamof3andd.com/blockart/export/">
+<link rel="icon" href="/assets/blockart_icon.png">
+<meta property="og:title" content="Block Art resmini Minecraft'a koy"><meta property="og:description" content="Bedrock ve Java, mod yok: resmin zaten içinde kurulu durduğu hazır bir dünya ya da tek komutla kendi dünyan."><meta property="og:image" content="https://teamof3andd.com/assets/blockart_icon.png">
+<style>
+:root{--ink:#24170f;--grey:#6b5b50;--bg:#faf6f2;--card:#fff;--line:#eee3da;--accent:#4c9a26;--accent2:#6fb63a;--dark:#2a1a10;--code:#eef3f0;--warn:#fff7e6;--warnline:#f0c36d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-weight:800;color:var(--ink)}
+nav .links a{color:var(--grey);font-weight:600;font-size:14px;margin-left:18px}
+.hero{background:linear-gradient(150deg,var(--accent) 0%,var(--accent2) 100%);color:#fff}
+.hero .wrap{padding:44px 20px 36px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.hero p{margin-top:12px;font-size:17px;max-width:600px;opacity:.95}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pick button{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-weight:700;padding:16px 14px;border-radius:14px;text-align:left;cursor:pointer;line-height:1.3}
+.pick button small{display:block;font-weight:500;opacity:.9;font-size:13px;margin-top:4px}
+.pick button.on{background:#fff;color:var(--accent);border-color:#fff}
+@media (max-width:540px){.pick{grid-template-columns:1fr}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.5px}
+section .lead{color:var(--grey);margin-top:8px;font-size:16px;max-width:640px}
+.path{display:none}.path.on{display:block}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.step .top{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.step h3{font-size:18px;line-height:1.25}
+.step p{color:var(--grey);margin-top:6px;font-size:15px}
+.step .see{margin-top:8px;font-size:14px;color:var(--ink)}
+.step .see b{color:var(--accent)}
+.step .oops{margin-top:12px;background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:10px 12px;font-size:14px;color:#5a4000}
+.step .oops b{display:block;color:#5a4000}
+figure{margin:14px 0 2px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--grey);padding:8px 10px;background:var(--card)}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:14px;white-space:nowrap}
+.cmd{display:block;background:var(--dark);color:#e8f5e9;padding:12px 14px;border-radius:10px;margin-top:10px;font-size:16px;overflow-x:auto;white-space:nowrap;user-select:all}
+.kbd{display:inline-block;border:1px solid #c9d2d8;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:13px;background:#fff}
+.compass{background:var(--dark);color:#fff;border-radius:20px;padding:22px 24px;margin-top:22px}
+.compass h3{font-size:19px}.compass p{opacity:.9;margin-top:8px}
+.qa{margin-top:22px;display:grid;gap:10px}
+.qa details,details.more{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+details.more{margin-top:18px}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.qa p,details.more p{color:var(--grey);margin-top:8px;font-size:15px}
+.langs{max-width:820px;margin:10px auto 0;padding:0 20px;font-size:13px;color:var(--grey);line-height:1.9}.langs a{color:var(--grey)}.langs b{color:var(--ink)}
+footer{padding:30px 0 50px;text-align:center;color:var(--grey);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/">Team of 3&amp;D</a><div class="links"><a href="/blockart/">Block Art</a><a href="/blockart/privacy-policy/">Gizlilik</a></div></div></nav>
+<div class="langs"><a href="/blockart/export/">English</a> · <a href="/blockart/export/uk/">Українська</a> · <a href="/blockart/export/de/">Deutsch</a> · <a href="/blockart/export/es/">Español</a> · <a href="/blockart/export/fr/">Français</a> · <a href="/blockart/export/it/">Italiano</a> · <a href="/blockart/export/ja/">日本語</a> · <a href="/blockart/export/ko/">한국어</a> · <a href="/blockart/export/pl/">Polski</a> · <a href="/blockart/export/pt/">Português</a> · <a href="/blockart/export/ru/">Русский</a> · <b>Türkçe</b> · <a href="/blockart/export/vi/">Tiếng Việt</a> · <a href="/blockart/export/zh/">简体中文</a> · <a href="/blockart/export/zh-hant/">繁體中文</a></div>
+
+<header class="hero"><div class="wrap">
+<h1>Fotoğrafın, kendi dünyanda</h1>
+<p>Birkaç adım, her birinde tek bir iş. Hazır bir dünyayı açtığında resim zaten orada durur. Ya da tek bir komut, resmi zaten oynadığın bir dünyaya koyar.</p>
+<div class="pick">
+<button id="pickB" onclick="pick('bedrock')">Telefon, tablet, konsol veya Windows'ta oynuyorum<small>Bu Minecraft <b>Bedrock</b>, uygulama mağazasındaki sürüm.</small></button>
+<button id="pickJ" onclick="pick('java')">PC veya Mac'te Launcher ile oynuyorum<small>Bu Minecraft <b>Java</b>.</small></button>
+</div>
+</div></header>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about"><div class="wrap">
+<h2>Dışa aktarma ne yapar</h2>
+<p class="lead">Block Art, ekranındaki resmi oyunun anladığı bir dosyaya çevirir. Bu dosyayı Minecraft'ta açarsın ve aynı resim orada, blok blok, dikilir.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Düğme nerede</h3>
+<p>Resmin altında → <b>Minecraft'a Aktar</b>. Her resim olur, uygulamanın kurabildiği her boyutta.</p>
+</div></div>
+<figure><img src="../img/b0.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Dışa aktarma sayfası: önce resmin nasıl duracağı, sonra oluşturulacak dosya.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Hangi sürümü oynuyorum?</h3>
+<p>Minecraft'ı App Store, Google Play veya Microsoft Store'dan kurduysan ya da Xbox, PlayStation veya Switch'te oynuyorsan <b>Bedrock</b>. PC veya Mac'te Minecraft Launcher ile başlatıyorsan <b>Java</b>. Emin değil misin? Launcher büyük harflerle <i>Java Edition</i> yazar.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Ne alırsın</h3>
+<p><b>Bedrock:</b> ya <b>hazır bir dünya</b>, yani resmin zaten kurulu olduğu yeni bir dünya olarak açılan ve <code>.mcworld</code> ile biten tek bir dosya, ya da bir <b>eklenti paketi</b>, yani resmi zaten sahip olduğun bir dünyaya koyan ve <code>.mcpack</code> ile biten tek bir dosya. <b>Java:</b> bir <b>datapack</b>, yani dünyanın datapacks klasörü için bir <code>.zip</code>.</p>
+<p>Uygulama dışa aktarmadan önce boyutu gösterir: kenar başına 32 ile 256 blok arası. Büyük resimler aynı dosya içinde birkaç parçaya bölünür; eklenti bunları birkaç saniye içinde art arda yerleştirir ve çalışırken hızlı erişim çubuğunun üstündeki satırda <i>Placing your picture…</i> yazar.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Dik duvar ya da yere yatık</h3>
+<p><b>Dik duvar:</b> resim dik durur, bir blok kalınlığında, sana dönük.</p>
+<p><b>Yere yatık:</b> resim harita sanatı gibi yerde yatar, üst kenarı senden en uzakta.</p>
+<p>Bunu dışa aktarma sayfasında seç; üç dosya seçeneğinin üstündeki anahtar.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Nereye iner</h3>
+<p>Komutu yazdığında durduğun yere. Resim iki blok önünden başlar, yukarı ve soluna doğru büyür; bu yüzden önce güneye dön. Ayrıntılar ve tam yeri önceden görmenin yolu bu sayfanın en altında.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Kaç kez dışa aktarabilirim?</h3>
+<p>İlk dışa aktarma ücretsiz. Sonrasında her dışa aktarma ya kısa bir reklam ya da Block Art Premium; 64 bloktan büyük resimler her zaman Premium gerektirir. Bu sayfadaki her şey ikisinde de aynı şekilde çalışır.</p>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ========================= READY WORLD ========================= -->
+<section id="world" class="path"><div class="wrap">
+<h2>Bedrock'ta en kolay yol: Hazır dünya</h2>
+<p class="lead">Block Art, resmin içinde hazır durduğu yepyeni, düz bir Yaratıcı dünya oluşturur. Yazılacak komut yok, açılacak bir şey yok ve kendi dünyaların olduğu gibi kalır.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Hazır dünya seçeneğini seç</h3>
+<p>Resmin altında → <b>Minecraft'a Aktar</b> → ilk seçenek olan <b>Hazır dünya (Bedrock)</b>.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Duvar ya da zemin</h3>
+<p>Seçeneklerin üstündeki anahtar resmin nasıl duracağını belirler: <b>Dik duvar</b>, dik ve sana dönük, ya da <b>Yere yatık</b>, harita sanatı gibi.</p>
+<p>Her dünya, resmin boyutu ve oluşturduğun saatle adlandırılır, <i>Block Art 64 · 10:16</i>; böylece iki dışa aktarma oyunun listesinde hiç aynı görünmez.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>Dünyayı oyuna aktar</h3>
+<p>Sonrası cihaza göre değişir:</p>
+<p><b>Android telefon veya tablet:</b> Minecraft kendiliğinden açılır ve dünyayı içe aktarır. Bunun için oyun yeniden başlar; bu normal.</p>
+<p><b>iPhone veya iPad:</b> bir paylaşım sayfası açılır. <b>Minecraft</b>'ı seç. Listede yoksa <b>Dosyalar'a Kaydet</b>'i seç, sonra Dosyalar uygulamasını açıp dosyaya dokun.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Dünyayı aç</h3>
+<p>Minecraft'ta <b>Oyna</b>'ya bas. <b>Dünyalar</b> sekmesindesin.</p>
+<p>Yeni dünyaya dokun. Oyun zemini yüklerken birkaç saniye boyunca hızlı erişim çubuğunun üstünde <b>Placing your picture…</b> yazar; sonra resim önünde dikilir ve kamera ona döner.</p>
+<p class="see">Görmen gereken: resim tam önünde, yüksek olanlarda ayaklarının altında küçük bir seyir platformu. Bu Yaratıcı mod: etrafında uç ve yanına yürü.</p>
+<div class="oops"><b>Bu dünyada başarımlar kapalı.</b> Orada hileler açık ve Minecraft hilelerin açık olduğu bir dünyada başarım vermez. Bedeli bu; başarımları önemsiyorsan kendi dünyaların için aşağıdaki eklentinin daha uygun olmasının nedeni de bu.</div>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ BEDROCK ============================ -->
+<section id="bedrock" class="path"><div class="wrap">
+<h2>Bedrock: kendi dünyan (telefon, tablet, konsol, Windows)</h2>
+<p class="lead"><b>Eklenti paketi:</b> resim zaten sahip olduğun bir dünyaya girer. Birkaç adım daha fazla: o dünyada hileleri aç, sonra tek bir komut.</p>
+<p class="lead">Her adım tek bir ekran. Altındaki satır, işe yaradığında ne görmen gerektiğini söyler. Görseller bir Android tabletten; telefonda, iPhone'da ve Windows'ta da aynı görünür.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Block Art'tan dışa aktar</h3>
+<p>Resmin altında → <b>Minecraft'a Aktar</b> → <b>Eklenti paketi (Bedrock)</b>. Bir sayfa dört adımı ve komutu gösterir; <b>Minecraft'ta Aç</b>'a bas.</p>
+<p>Sonra dosyayı oyuna sok; cihaza göre değişen tek adım bu:</p>
+<p><b>Android telefon veya tablet:</b> Minecraft kendiliğinden açılır ve paketi içe aktarır.</p>
+<p><b>iPhone veya iPad:</b> bir paylaşım sayfası açılır. <b>Minecraft</b>'ı seç. Listede yoksa <b>Dosyalar'a Kaydet</b>'i seç, sonra Dosyalar uygulamasını açıp dosyaya dokun.</p>
+<p><b>Windows 10/11 (Microsoft Store'dan Bedrock):</b> dosyayı PC'ye gönder (e-posta, OneDrive, kablo) ve çift tıkla. Minecraft açılır ve içe aktarır.</p>
+<p><b>Xbox, PlayStation, Switch:</b> konsol dosya açamaz. Paketi bir telefon veya PC'de içe aktar, resmi orada bir dünyaya koy ve o dünyayı bir Realm ile konsola taşı.</p>
+<p class="see">Görmen gereken: Minecraft üstte <b>Import started…</b>, ardından <b>Successfully imported</b> gösterir.</p>
+<div class="oops"><b>Hiçbir şey olmadı ya da dosya başka yerde mi açıldı?</b> Dosyayı kendine gönder (Telegram, Drive, e-posta), cihazda aç, basılı tut → <i>Birlikte aç</i> → <b>Minecraft</b>. Android'de ayrıca <b>Dosyalar</b> uygulamasını açıp İndirilenler'de .mcpack dosyasını bulup dokunabilirsin.</div>
+</div></div>
+<figure><img src="../img/b1.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Adımlar ve 6. adımda yazacağın komut. Block Art komutu senin için kopyalar ama oyunun sohbetinde Yapıştır yok; elle yazarsın.</figcaption></figure>
+<figure><img src="../img/b1b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>“İçe aktarma başladı…”: Minecraft paketi okuyor.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Dünyalarına git</h3>
+<p>Minecraft'ta <b>Oyna</b>'ya bas. <b>Dünyalar</b> sekmesindesin.</p>
+<p>Yeni dünya: <b>Yeni Oluştur</b> → <b>Yeni Dünya Oluştur</b>. Var olan dünya: adının yanındaki <b>kaleme</b> dokun, adın kendisine değil.</p>
+<p class="see">Görmen gereken: solda bölüm listesi olan dünya ayarları (Genel, Gelişmiş, Çok Oyunculu, Hileler, Kaynak paketleri, Davranış paketleri…).</p>
+</div></div>
+<figure><img src="../img/b2.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Kalem, var olan bir dünyanın ayarlarını açar.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>Hileleri aç</h3>
+<p>Sol liste → <b>Hileler</b> → <b>Hileler</b>'i aç (eski sürümlerde <b>Oyun</b> altında <i>Hileleri Etkinleştir</i> olarak). Oyun bu dünyada başarımların kapanacağı konusunda uyarır; bedeli bu.</p>
+<p class="see">Görmen gereken: Hileler anahtarı yeşil. (Tek başına “Başarımlar devre dışı” yeterli değil; Yaratıcı bir dünya bunu hileler kapalıyken de gösterir.)</p>
+</div></div>
+<figure><img src="../img/b3.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Dünyayı Düzenle → Hileler → anahtar açık.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Paketi bu dünya için etkinleştir</h3>
+<p>Sol liste → <b>Davranış paketleri</b> → <b>Kullanılabilir</b> sekmesini aç → en alta kaydır → resminin adını taşıyan paket (<i>Block Art 64 · 10:16</i>) → <b>Etkinleştir</b>.</p>
+<p>Oyun <i>Birden fazla eklenti yığma</i> konusunda uyarırsa ya da <i>Dünya güncellensin mi?</i> diye sorarsa <b>Anladım</b> / <b>Paketi yine de ekle</b>'yi seç; yalnızca dünyanın kendi yapmadığı bir şey içereceği konusunda uyarır.</p>
+<p class="see">Görmen gereken: küçük bir “… etkinleştirildi” bildirimi ve paket <b>Etkin</b> altında listelenmiş.</p>
+<div class="oops"><b>Etkinleştir düğmesi yok mu?</b> Çalışan bir dünyanın içindesin; o ekran paketleri yalnızca <i>gösterir</i>. Dünyadan çık (duraklat → Kaydet ve Çık) ve dünyanın adının yanındaki kalemden geri gel.</div>
+</div></div>
+<figure><img src="../img/b4.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Dünyayı Düzenle → Davranış paketleri → Kullanılabilir: en altta resmin paketi, sağda Etkinleştir.</figcaption></figure>
+<figure><img src="../img/b4b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Etkinleştir'den sonra paket Etkin altında durur.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>Dünyaya gir ve yeri seç</h3>
+<p><b>Oluştur</b> (yeni dünya) ya da <b>Oyna</b>'ya (var olan) bas. Düz, açık bir alana yürü. Güneş doğarken <b>solunda</b> olacak şekilde dön; orası güney. Resim iki blok önünde dikilecek ve soluna ve yukarı doğru büyüyecek; 64'lük bir resim için 64 blok.</p>
+<p class="see">Görmen gereken: önünde, en az resim kadar geniş düz bir zemin (uygulama boyutu göstermişti, örn. 64 × 64).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>Komutu yaz</h3>
+<p>Sohbeti açmak için ekranın üstündeki <b>konuşma balonuna</b> dokun. Minecraft sohbetinde Yapıştır yok, bu yüzden komutu yaz: <b>boşlukla ayrılmış iki kelime</b>, ikincisi uygulamanın gösterdiği ad:</p>
+<span class="cmd">/function art1016</span>
+<p>Gönder'e bas. Resim hemen belirir; büyük bir resim birkaç saniye içinde parça parça büyür.</p>
+<p class="see">Görmen gereken: sohbette <b>Successfully executed 2 function entries</b>, ardından hızlı erişim çubuğunun üstünde <b>Your picture is built! Step back and look up.</b> ve iki blok önünde resim.</p>
+<div class="oops"><b>“Incorrect permission level for command: function”</b> Hileler açık ama oyuncun henüz operatör değil. Duraklat → <b>Sosyal</b> (sağ üst) → kendi adına dokun → <b>Operatör</b>.</div>
+<div class="oops"><b>“Unknown command: art1016”</b> <code>function</code> kelimesi kaybolmuş; dokunmatik klavyede kolay kaybolur. İki kelime: <code>/function art1016</code>.</div>
+<div class="oops"><b>“Cheats aren't enabled in this world”</b> 3. adım yapılmamış: duraklat → Ayarlar → sol listede <b>Hileler</b> → aç. Yaratıcı mod tek başına hileleri açmaz.</div>
+<div class="oops"><b>Yazdığın metin sohbet mesajı olarak göründü</b> Baştaki eğik çizgi kaybolmuş. Komutlar <code>/</code> ile başlar; telefon klavyesinde <b>123</b> ya da <b>!#1</b> altında.</div>
+<div class="oops"><b>“Unknown function”</b> 4. adım bu dünya için yapılmamış ya da başka bir dünyadasın. Ad, uygulamanın gösterdiği ad: <i>art</i> artı dışa aktarma saati: <code>/function art1016</code>.</div>
+</div></div>
+<figure><img src="../img/b6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Sohbet: function kelimesi, bir boşluk, uygulamadaki ad.</figcaption></figure>
+<figure><img src="../img/b7.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Ve işte: uygulamadaki fotoğraf, tablette bir Bedrock dünyasında dikiliyor.</figcaption></figure>
+<figure><img src="../img/b7b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Geri çekil ve yukarı bak: resmin tamamı.</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================= JAVA ============================= -->
+<section id="java" class="path"><div class="wrap">
+<h2>Java: PC ve Mac</h2>
+<p class="lead">Java, resmi dünyanın klasörüne bıraktığın küçük bir <code>.zip</code> dosyasından okur. Kurulacak bir şey yok.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Block Art'tan dışa aktar</h3>
+<p>Resmin altında → <b>Minecraft'a Aktar</b> → <b>Datapack (Java Edition)</b> → <b>Kaydet veya paylaş</b>. Dosyayı bilgisayarına istediğin gibi gönder: AirDrop, Drive, Telegram, e-posta.</p>
+<p class="see">Görmen gereken: bilgisayarda <code>block_art_64_10_16_datapack.zip</code> adlı bir dosya (sayılar boyut ve dışa aktardığın saat).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Dünyanın klasörünü aç</h3>
+<p><b>Mac:</b> Finder'da <span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">G</span> tuşlarına bas, <code>~/Library/Application Support/minecraft/saves</code> yapıştır. <b>Windows:</b> <span class="kbd">Win</span><span class="kbd">R</span> tuşlarına bas, <code>%appdata%\.minecraft\saves</code> yapıştır. Ya da oyunun içinden: dünyanın altındaki <b>Düzenle</b> → <b>Dünya Klasörünü Aç</b>.</p>
+<p>Dünyanın adını taşıyan klasörü, sonra içindeki <b>datapacks</b> klasörünü aç. Yeni bir dünya mı oluşturuyorsun? <b>Yeni Dünya Oluştur</b> → <b>Veri Paketleri</b> → <b>Paket Klasörünü Aç</b> aynı tür klasörü açar.</p>
+<p class="see">Görmen gereken: datapacks adlı bir klasör (boş olabilir, bu normal).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>.zip dosyasını içine bırak</h3>
+<p>Dosyayı <b>datapacks</b> içine taşı. Hâlâ zip olarak.</p>
+<p class="see">Görmen gereken: .zip dosyası datapacks içinde.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Paketi etkinleştir</h3>
+<p>Dünyayı aç. Dosyayı dünya kapalıyken bıraktıysan paket zaten açık. O sırada dünya açıksa sohbet için <span class="kbd">T</span> tuşuna bas ve şu iki satırı art arda yaz, ilkinde kendi dosyanın adıyla:</p>
+<span class="cmd">/datapack enable "file/block_art_64_10_16_datapack.zip"</span>
+<span class="cmd">/reload</span>
+<p class="see">Görmen gereken: ilk satırdan sonra “Enabled data pack …”, ikincisinden sonra kısa bir duraklama.</p>
+<div class="oops"><b>Paket “uyumsuz” mu diyor?</b> Yine de etkinleştir, yüklenir: Minecraft yalnızca dosyayı yazan oyunun sürüm numarasına bakar.</div>
+<div class="oops"><b>Komutlar çalışmıyor mu?</b> Bu dünyada hileler kapalı. Duraklat → <b>LAN'a Aç</b> → <b>Hilelere İzin Ver: AÇIK</b> → LAN Dünyasını Başlat. Yaratıcı dünyalarda hileler zaten açık.</div>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>Yeri seç</h3>
+<p>Düz, açık bir alana yürü. <span class="kbd">F3</span> tuşuna bas (Mac: <span class="kbd">fn</span><span class="kbd">F3</span>) ve <i>Facing</i> satırı <b>south</b> gösterene kadar dön. Sayıları gizlemek için yeniden <span class="kbd">F3</span> tuşuna bas.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>Komutu yaz</h3>
+<p><span class="kbd">T</span> tuşuna bas ve uygulamadaki komutu yaz. Java'da <b>iki nokta</b> içerir:</p>
+<span class="cmd">/function blockart:art1016</span>
+<p class="see">Görmen gereken: sohbette <b>Running function blockart:…</b> ve iki blok önünde resim.</p>
+<div class="oops"><b>“Unknown function”</b> 4. adım atlanmış ya da ad yanlış: Java'da iki nokta gerekir: <code>/function blockart:art1016</code>, sayılar kendi dışa aktarmandan.</div>
+</div></div>
+<figure><img src="../img/j6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Komut ve resim Mac'te bir Java dünyasında; tamamını görmek için biraz geri çekil.</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ COMMON ============================ -->
+<section id="spot"><div class="wrap">
+<h2>Tam olarak nerede belirir?</h2>
+<div class="compass">
+<h3>İki blok önünde, yukarı ve soluna doğru büyür.</h3>
+<p>Güneye dön (güneş solundan doğar); resim iki blok önünde dikilir, soluna ve yukarı doğru büyür: 64'lük bir resim için 64 blok genişlik ve 64 blok yükseklik. Yere yatık seçeneğinde aynı şekilde önünde yatar, üst kenarı en uzakta. Resim bir blok kalınlığında; büyük olanlar parça parça yerleştirilir, bu yüzden birkaç saniye bekle.</p>
+</div>
+<details class="more"><summary>Yerleştirmeden önce taşımak ya da döndürmek istiyorum (yapı bloğu)</summary>
+<p>Oyunun kendi yapı bloğu, yerleştirmeden önce dış hatları çizer ve kaydırıp döndürmene izin verir. <code>/give @s structure_block</code> ile bir tane al, yerleştir, <b>Yükle</b> moduna al, paketteki yapının adını yaz (Bedrock: <code>blockart:block_art_64_10_16</code>; Java: <i>blockart</i> altında aynı ad), <i>Sınır Kutusunu Göster</i>'i işaretle, kaydırmalarla taşı, sonra <b>Yükle</b>. Büyük resimler <i>…_0_0_0</i>, <i>…_48_0_0</i> gibi adlarla birkaç yapıdan oluşur: her birini kendi kaydırmasında yükle.</p>
+</details>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Bir şey ters görünüyorsa</h2>
+<div class="qa">
+<details><summary>Resim ayna gibi ters ya da arkasını görüyorum</summary><p>Komutu yazarken başka yöne bakıyordun. Resim kuzeye bakar; durduğun yerden, güneye bakarken seyredilmek için tasarlandı. Önüne geç ya da yerleştirmeyi geri al ve komutu güneye bakarken yeniden çalıştır (Java'da F3 yönü gösterir; Bedrock'ta güneş solundan doğar).</p></details>
+<details><summary>Uzaktan soluk görünüyor</summary><p>Bu oyunun sisi ve uzaklık bulanıklığı, resim değil. Yaklaş ya da Video ayarlarında <b>Görüş Mesafesi</b>'ni artır. <b>Clean</b> stilindeki resimler uzaktan, titremeli <b>Photo</b> stiline göre daha iyi dayanır; çoğunlukla uzaktan bakacağın her şey için Clean'i dene.</p></details>
+<details><summary>Bazı bloklar düştü</summary><p>Kum, çakıl ve beton tozu, altlarındaki blok kırıldığında ya da yerleştirildiğinde düşer. Resim bir kerede yerleştirilir, bu yüzden yerinde kalırlar; ta ki tam altlarına bir şey inşa edene ya da kazana kadar. Resmin altındaki sıraya dokunma ya da düşen blokları atlayan <b>Natural</b> veya <b>Colorful</b> paletini kullan.</p></details>
+<details><summary>Resmin yalnızca bir kısmı belirdi</summary><p>Büyük bir resim parça parça yerleştirilir ve bir parça ancak chunk'ları yüklendiğinde iner. Durduğun yerde on saniye kal; son parçaya kadar hızlı erişim çubuğunun üstündeki satırda <i>Placing your picture…</i> yazar. Erken durduysa eksik parçaya doğru birkaç blok yürü ve bekle: eklenti denemeye devam eder.</p></details>
+<details><summary>Xbox, PlayStation veya Switch'te oynuyorum</summary><p>Konsollar dosya açamaz, bu yüzden paket oraya doğrudan içe aktarılamaz. Bir telefon, tablet veya PC'de içe aktar (yukarıdaki 1. adım), resmi bir dünyaya koy, sonra o dünyayı bir Realm'e yükle ve konsoldan Realm'e katıl.</p></details>
+<details><summary>Yaratıcı dünya olmak zorunda mı?</summary><p>Hayır. Her oyun modu olur, Hayatta Kalma dahil; komutun tek ihtiyacı o dünyada hilelerin açık olması ve hileler orada yalnızca başarımlara mal olur. Hazır dünya Yaratıcı moddadır, böylece resmin etrafında uçabilirsin.</p></details>
+<details><summary>Dışa aktarma ücretsiz mi?</summary><p>İlk dışa aktarma ücretsiz. Sonrasında her dışa aktarma kısa bir reklam ya da hiç reklamsız Block Art Premium. Kenar başına 64 bloktan büyük resimler Premium gerektirir. Bu sayfadaki her şey ikisinde de aynı şekilde çalışır.</p></details>
+</div>
+</div></section>
+
+<footer><div class="wrap">Block Art for Minecraft · <a href="/blockart/">Uygulama hakkında</a> · <a href="mailto:support@teamof3andd.com">support@teamof3andd.com</a><br><span style="font-size:12px">Resmi bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onaylanmamıştır ve onlarla ilişkili değildir.</span></div></footer>
+
+<script>
+function pick(p,scroll){
+  document.getElementById('world').classList.toggle('on',p==='bedrock');
+  document.getElementById('bedrock').classList.toggle('on',p==='bedrock');
+  document.getElementById('java').classList.toggle('on',p==='java');
+  document.getElementById('pickB').classList.toggle('on',p==='bedrock');
+  document.getElementById('pickJ').classList.toggle('on',p==='java');
+  try{localStorage.setItem('blockartExportPath',p)}catch(e){}
+  if(scroll!==false){document.getElementById(p==='bedrock'?'world':p).scrollIntoView({behavior:'smooth'})}
+}
+(function(){
+  var p=(location.hash==='#java')?'java':(location.hash==='#bedrock'||location.hash==='#world')?'bedrock':null;
+  if(!p){try{p=localStorage.getItem('blockartExportPath')}catch(e){}}
+  pick(p||'bedrock',false);
+})();
+</script>
+</body>
+</html>

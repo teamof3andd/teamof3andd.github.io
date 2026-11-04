@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porta la tua immagine di Block Art in Minecraft — passo per passo</title>
+<meta name="description" content="Come portare un'immagine da Block Art in Minecraft: un mondo pronto con l'immagine già costruita (Bedrock), un add-on per il tuo mondo su Bedrock (telefono, tablet, console, Windows), oppure un datapack per Java (PC e Mac). Ogni passo con uno screenshot.">
+<link rel="canonical" href="https://teamof3andd.com/blockart/export/it/">
+<link rel="alternate" hreflang="en" href="https://teamof3andd.com/blockart/export/">
+<link rel="alternate" hreflang="uk" href="https://teamof3andd.com/blockart/export/uk/">
+<link rel="alternate" hreflang="de" href="https://teamof3andd.com/blockart/export/de/">
+<link rel="alternate" hreflang="es" href="https://teamof3andd.com/blockart/export/es/">
+<link rel="alternate" hreflang="fr" href="https://teamof3andd.com/blockart/export/fr/">
+<link rel="alternate" hreflang="it" href="https://teamof3andd.com/blockart/export/it/">
+<link rel="alternate" hreflang="ja" href="https://teamof3andd.com/blockart/export/ja/">
+<link rel="alternate" hreflang="ko" href="https://teamof3andd.com/blockart/export/ko/">
+<link rel="alternate" hreflang="pl" href="https://teamof3andd.com/blockart/export/pl/">
+<link rel="alternate" hreflang="pt" href="https://teamof3andd.com/blockart/export/pt/">
+<link rel="alternate" hreflang="ru" href="https://teamof3andd.com/blockart/export/ru/">
+<link rel="alternate" hreflang="tr" href="https://teamof3andd.com/blockart/export/tr/">
+<link rel="alternate" hreflang="vi" href="https://teamof3andd.com/blockart/export/vi/">
+<link rel="alternate" hreflang="zh-Hans" href="https://teamof3andd.com/blockart/export/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://teamof3andd.com/blockart/export/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://teamof3andd.com/blockart/export/">
+<link rel="icon" href="/assets/blockart_icon.png">
+<meta property="og:title" content="Porta la tua immagine di Block Art in Minecraft"><meta property="og:description" content="Bedrock e Java, niente mod: un mondo pronto con l'immagine già costruita, oppure il tuo mondo con un comando."><meta property="og:image" content="https://teamof3andd.com/assets/blockart_icon.png">
+<style>
+:root{--ink:#24170f;--grey:#6b5b50;--bg:#faf6f2;--card:#fff;--line:#eee3da;--accent:#4c9a26;--accent2:#6fb63a;--dark:#2a1a10;--code:#eef3f0;--warn:#fff7e6;--warnline:#f0c36d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-weight:800;color:var(--ink)}
+nav .links a{color:var(--grey);font-weight:600;font-size:14px;margin-left:18px}
+.hero{background:linear-gradient(150deg,var(--accent) 0%,var(--accent2) 100%);color:#fff}
+.hero .wrap{padding:44px 20px 36px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.hero p{margin-top:12px;font-size:17px;max-width:600px;opacity:.95}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pick button{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-weight:700;padding:16px 14px;border-radius:14px;text-align:left;cursor:pointer;line-height:1.3}
+.pick button small{display:block;font-weight:500;opacity:.9;font-size:13px;margin-top:4px}
+.pick button.on{background:#fff;color:var(--accent);border-color:#fff}
+@media (max-width:540px){.pick{grid-template-columns:1fr}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.5px}
+section .lead{color:var(--grey);margin-top:8px;font-size:16px;max-width:640px}
+.path{display:none}.path.on{display:block}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.step .top{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.step h3{font-size:18px;line-height:1.25}
+.step p{color:var(--grey);margin-top:6px;font-size:15px}
+.step .see{margin-top:8px;font-size:14px;color:var(--ink)}
+.step .see b{color:var(--accent)}
+.step .oops{margin-top:12px;background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:10px 12px;font-size:14px;color:#5a4000}
+.step .oops b{display:block;color:#5a4000}
+figure{margin:14px 0 2px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--grey);padding:8px 10px;background:var(--card)}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:14px;white-space:nowrap}
+.cmd{display:block;background:var(--dark);color:#e8f5e9;padding:12px 14px;border-radius:10px;margin-top:10px;font-size:16px;overflow-x:auto;white-space:nowrap;user-select:all}
+.kbd{display:inline-block;border:1px solid #c9d2d8;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:13px;background:#fff}
+.compass{background:var(--dark);color:#fff;border-radius:20px;padding:22px 24px;margin-top:22px}
+.compass h3{font-size:19px}.compass p{opacity:.9;margin-top:8px}
+.qa{margin-top:22px;display:grid;gap:10px}
+.qa details,details.more{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+details.more{margin-top:18px}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.qa p,details.more p{color:var(--grey);margin-top:8px;font-size:15px}
+.langs{max-width:820px;margin:10px auto 0;padding:0 20px;font-size:13px;color:var(--grey);line-height:1.9}.langs a{color:var(--grey)}.langs b{color:var(--ink)}
+footer{padding:30px 0 50px;text-align:center;color:var(--grey);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/">Team of 3&amp;D</a><div class="links"><a href="/blockart/">Block Art</a><a href="/blockart/privacy-policy/">Privacy</a></div></div></nav>
+<div class="langs"><a href="/blockart/export/">English</a> · <a href="/blockart/export/uk/">Українська</a> · <a href="/blockart/export/de/">Deutsch</a> · <a href="/blockart/export/es/">Español</a> · <a href="/blockart/export/fr/">Français</a> · <b>Italiano</b> · <a href="/blockart/export/ja/">日本語</a> · <a href="/blockart/export/ko/">한국어</a> · <a href="/blockart/export/pl/">Polski</a> · <a href="/blockart/export/pt/">Português</a> · <a href="/blockart/export/ru/">Русский</a> · <a href="/blockart/export/tr/">Türkçe</a> · <a href="/blockart/export/vi/">Tiếng Việt</a> · <a href="/blockart/export/zh/">简体中文</a> · <a href="/blockart/export/zh-hant/">繁體中文</a></div>
+
+<header class="hero"><div class="wrap">
+<h1>La tua foto, nel tuo mondo</h1>
+<p>Pochi passi, una sola cosa da fare in ciascuno. In un mondo pronto l'immagine è già in piedi quando lo apri. Oppure un comando la mette in un mondo in cui giochi già.</p>
+<div class="pick">
+<button id="pickB" onclick="pick('bedrock')">Gioco su telefono, tablet, console o Windows<small>È Minecraft <b>Bedrock</b>, quello dell'app store.</small></button>
+<button id="pickJ" onclick="pick('java')">Gioco su PC o Mac dal Launcher<small>È Minecraft <b>Java</b>.</small></button>
+</div>
+</div></header>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about"><div class="wrap">
+<h2>Cosa fa l'esportazione</h2>
+<p class="lead">Block Art trasforma l'immagine sul tuo schermo in un file che il gioco capisce. Apri quel file in Minecraft e la stessa immagine è lì in piedi, blocco per blocco.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Dov'è il pulsante</h3>
+<p>Sotto l'immagine → <b>Esporta in Minecraft</b>. Va bene qualsiasi immagine, in qualsiasi dimensione l'app sappia costruire.</p>
+</div></div>
+<figure><img src="../img/b0.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Il foglio di esportazione: come sta l'immagine, poi il file da creare.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Quale edizione ho?</h3>
+<p><b>Bedrock</b> se hai installato Minecraft dall'App Store, da Google Play o dal Microsoft Store, o giochi su Xbox, PlayStation o Switch. <b>Java</b> se lo avvii dal Minecraft Launcher su PC o Mac. Non sei sicuro? Il Launcher mostra <i>Java Edition</i> a caratteri grandi.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Cosa ottieni</h3>
+<p><b>Bedrock:</b> o un <b>mondo pronto</b>, un file che finisce in <code>.mcworld</code> e si apre come un mondo nuovo con l'immagine già costruita, o un <b>pacchetto add-on</b>, un file che finisce in <code>.mcpack</code> e mette l'immagine in un mondo che hai già. <b>Java:</b> un <b>datapack</b>, uno <code>.zip</code> per la cartella datapacks del tuo mondo.</p>
+<p>L'app mostra la dimensione prima di esportare: da 32 a 256 blocchi per lato. Le immagini più grandi vengono divise in più parti nello stesso file; l'add-on le piazza una dopo l'altra in pochi secondi, e la riga sopra la barra degli oggetti dice <i>Placing your picture…</i> mentre lavora.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Muro in piedi o piatta a terra</h3>
+<p><b>Muro in piedi:</b> l'immagine sta in verticale, spessa un blocco, rivolta verso di te.</p>
+<p><b>Piatta a terra:</b> l'immagine è stesa sul terreno come una map art, con il bordo superiore più lontano da te.</p>
+<p>Lo scegli nel foglio di esportazione; è l'interruttore sopra le tre scelte di file.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Dove atterra</h3>
+<p>Dove ti trovi quando digiti il comando. L'immagine parte due blocchi davanti a te e cresce verso l'alto e alla tua sinistra, quindi girati prima verso sud. I dettagli e un modo per vedere in anticipo il punto esatto sono in fondo a questa pagina.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>Quante volte posso esportare?</h3>
+<p>La prima esportazione è gratis. Dopo, ogni esportazione è o una breve pubblicità o Block Art Premium, e le immagini sopra i 64 blocchi richiedono sempre Premium. Tutto ciò che c'è in questa pagina funziona allo stesso modo in entrambi i casi.</p>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ========================= READY WORLD ========================= -->
+<section id="world" class="path"><div class="wrap">
+<h2>Bedrock, il modo più facile: Mondo pronto</h2>
+<p class="lead">Block Art crea un mondo Creativo nuovo e piatto con la tua immagine già in piedi. Nessun comando da digitare, niente da attivare, e i tuoi mondi restano intatti.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Scegli Mondo pronto</h3>
+<p>Sotto l'immagine → <b>Esporta in Minecraft</b> → <b>Mondo pronto (Bedrock)</b>, la prima scelta.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Muro o pavimento</h3>
+<p>L'interruttore sopra le scelte decide come sta l'immagine: <b>Muro in piedi</b>, in verticale e rivolta verso di te, o <b>Piatta a terra</b>, come una map art.</p>
+<p>Ogni mondo prende il nome dalla dimensione dell'immagine e dall'ora in cui l'hai creato, <i>Block Art 64 · 10:16</i>, così due esportazioni non si somigliano mai nell'elenco del gioco.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>Porta il mondo nel gioco</h3>
+<p>Cosa succede dopo dipende dal dispositivo:</p>
+<p><b>Telefono o tablet Android:</b> Minecraft si apre da solo e importa il mondo. Per farlo il gioco si riavvia: è normale.</p>
+<p><b>iPhone o iPad:</b> si apre un foglio di condivisione. Scegli <b>Minecraft</b>. Se non è nell'elenco, scegli <b>Salva su File</b>, poi apri l'app File e tocca il file.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Apri il mondo</h3>
+<p>In Minecraft premi <b>Gioca</b>. Sei nella scheda <b>Mondi</b>.</p>
+<p>Tocca il nuovo mondo. Per qualche secondo la riga sopra la barra degli oggetti dice <b>Placing your picture…</b> mentre il gioco carica il terreno; poi l'immagine è in piedi davanti a te e la visuale si gira verso di lei.</p>
+<p class="see">Dovresti vedere: l'immagine proprio davanti a te, con una piccola piattaforma panoramica sotto i piedi per quelle alte. È in modalità Creativa: vola intorno e avvicinati.</p>
+<div class="oops"><b>In questo mondo gli obiettivi sono disattivati.</b> Lì i trucchi sono attivi, e Minecraft non assegna obiettivi in un mondo con i trucchi. È il prezzo da pagare, ed è per questo che per i tuoi mondi è meglio l'add-on qui sotto, se tieni agli obiettivi.</div>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ BEDROCK ============================ -->
+<section id="bedrock" class="path"><div class="wrap">
+<h2>Bedrock: il tuo mondo (telefono, tablet, console, Windows)</h2>
+<p class="lead"><b>Pacchetto add-on:</b> l'immagine entra in un mondo che hai già. Qualche passo in più: trucchi attivi in quel mondo, poi un comando.</p>
+<p class="lead">Ogni passo è una schermata. La riga sotto ciascuno dice cosa dovresti vedere quando ha funzionato. Le immagini vengono da un tablet Android; su un telefono, un iPhone o Windows è uguale.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Esporta da Block Art</h3>
+<p>Sotto l'immagine → <b>Esporta in Minecraft</b> → <b>Pacchetto add-on (Bedrock)</b>. Un foglio mostra i quattro passi e il comando; premi <b>Apri in Minecraft</b>.</p>
+<p>Poi porta il file nel gioco: è l'unico passo che cambia a seconda del dispositivo:</p>
+<p><b>Telefono o tablet Android:</b> Minecraft si apre da solo e importa il pacchetto.</p>
+<p><b>iPhone o iPad:</b> si apre un foglio di condivisione. Scegli <b>Minecraft</b>. Se non è nell'elenco, scegli <b>Salva su File</b>, poi apri l'app File e tocca il file.</p>
+<p><b>Windows 10/11 (Bedrock dal Microsoft Store):</b> manda il file al PC (mail, OneDrive, un cavo) e fai doppio clic. Minecraft si avvia e lo importa.</p>
+<p><b>Xbox, PlayStation, Switch:</b> una console non può aprire file. Importa il pacchetto su un telefono o un PC, metti lì l'immagine in un mondo e porta quel mondo sulla console tramite un Realm.</p>
+<p class="see">Dovresti vedere: Minecraft mostra <b>Importazione avviata…</b> in alto, poi <b>Importazione riuscita</b>.</p>
+<div class="oops"><b>Non è successo niente, o il file si è aperto altrove?</b> Inviati il file (Telegram, Drive, mail), aprilo sul dispositivo, tienilo premuto → <i>Apri con</i> → <b>Minecraft</b>. Su Android puoi anche aprire l'app <b>File</b>, trovare il .mcpack in Download e toccarlo.</div>
+</div></div>
+<figure><img src="../img/b1.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>I passi e il comando che digiterai al passo 6. Block Art copia il comando per te, ma la chat del gioco non ha Incolla: lo digiti tu.</figcaption></figure>
+<figure><img src="../img/b1b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>“Importazione avviata…”: Minecraft sta leggendo il pacchetto.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Vai ai tuoi mondi</h3>
+<p>In Minecraft premi <b>Gioca</b>. Sei nella scheda <b>Mondi</b>.</p>
+<p>Nuovo mondo: <b>Crea nuovo</b> → <b>Crea nuovo mondo</b>. Mondo esistente: tocca la <b>matita</b> accanto al nome, non il nome.</p>
+<p class="see">Dovresti vedere: le impostazioni del mondo, con un elenco di sezioni a sinistra (Generale, Avanzate, Multigiocatore, Trucchi, Pacchetti risorse, Pacchetti comportamento…).</p>
+</div></div>
+<figure><img src="../img/b2.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>La matita apre le impostazioni di un mondo esistente.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>Attiva i trucchi</h3>
+<p>Elenco a sinistra → <b>Trucchi</b> → attiva <b>Trucchi</b> (nelle versioni più vecchie è sotto <b>Gioco</b> come <i>Attiva trucchi</i>). Il gioco avvisa che gli obiettivi saranno disattivati in questo mondo: è il prezzo da pagare.</p>
+<p class="see">Dovresti vedere: l'interruttore Trucchi verde. (“Obiettivi disattivati” da solo non basta: un mondo Creativo lo mostra anche con i trucchi spenti.)</p>
+</div></div>
+<figure><img src="../img/b3.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Modifica mondo → Trucchi → l'interruttore è attivo.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Attiva il pacchetto per questo mondo</h3>
+<p>Elenco a sinistra → <b>Pacchetti comportamento</b> → apri la scheda <b>Disponibili</b> → scorri fino in fondo → il pacchetto con il nome della tua immagine (<i>Block Art 64 · 10:16</i>) → <b>Attiva</b>.</p>
+<p>Se il gioco avvisa che stai <i>impilando più add-on</i> o chiede <i>Aggiornare il mondo?</i>, scegli <b>Ho capito</b> / <b>Aggiungi comunque il pacchetto</b>: avvisa soltanto che il mondo conterrà qualcosa che non ha creato lui.</p>
+<p class="see">Dovresti vedere: un piccolo avviso “… attivato”, e il pacchetto elencato sotto <b>Attivi</b>.</p>
+<div class="oops"><b>Nessun pulsante Attiva?</b> Sei dentro un mondo in corso: quella schermata <i>mostra</i> soltanto i pacchetti. Esci dal mondo (pausa → Salva ed esci) e torna dalla matita accanto al nome del mondo.</div>
+</div></div>
+<figure><img src="../img/b4.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Modifica mondo → Pacchetti comportamento → Disponibili: il pacchetto dell'immagine in fondo, Attiva a destra.</figcaption></figure>
+<figure><img src="../img/b4b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Dopo Attiva il pacchetto è in Attivi.</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>Entra nel mondo e scegli il punto</h3>
+<p>Premi <b>Crea</b> (nuovo mondo) o <b>Gioca</b> (esistente). Cammina fino a un terreno piatto e aperto. Girati in modo che il sole sia alla tua <b>sinistra</b> quando sorge: quello è il sud. L'immagine starà due blocchi davanti a te e crescerà alla tua sinistra e verso l'alto, 64 blocchi per un'immagine da 64.</p>
+<p class="see">Dovresti vedere: un terreno piatto davanti, largo almeno quanto l'immagine (l'app ha mostrato la dimensione, per esempio 64 × 64).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>Digita il comando</h3>
+<p>Tocca il <b>fumetto</b> in alto nello schermo per aprire la chat. La chat di Minecraft non ha Incolla, quindi digita il comando: sono <b>due parole con uno spazio</b>, la seconda è il nome mostrato dall'app:</p>
+<span class="cmd">/function art1016</span>
+<p>Premi invia. L'immagine compare subito; una grande cresce parte per parte in pochi secondi.</p>
+<p class="see">Dovresti vedere: <b>Successfully executed 2 function entries</b> in chat, poi <b>Your picture is built! Step back and look up.</b> sopra la barra degli oggetti, e l'immagine due blocchi davanti a te.</p>
+<div class="oops"><b>“Incorrect permission level for command: function”</b> I trucchi sono attivi ma il tuo giocatore non è ancora operatore. Pausa → <b>Social</b> (in alto a destra) → tocca il tuo nome → <b>Operatore</b>.</div>
+<div class="oops"><b>“Unknown command: art1016”</b> È sparita la parola <code>function</code>, facile su una tastiera touch. Due parole: <code>/function art1016</code>.</div>
+<div class="oops"><b>“Cheats aren't enabled in this world”</b> Manca il passo 3: pausa → Impostazioni → <b>Trucchi</b> nell'elenco a sinistra → attiva. Il Creativo da solo non attiva i trucchi.</div>
+<div class="oops"><b>Il tuo testo compare come messaggio in chat</b> È sparita la barra all'inizio. I comandi iniziano con <code>/</code>; sulla tastiera del telefono è sotto <b>123</b> o <b>!#1</b>.</div>
+<div class="oops"><b>“Unknown function”</b> Il passo 4 non è stato fatto per questo mondo, o sei in un altro mondo. Il nome è quello mostrato dall'app, <i>art</i> più l'ora dell'esportazione: <code>/function art1016</code>.</div>
+</div></div>
+<figure><img src="../img/b6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Chat: la parola function, uno spazio, il nome dato dall'app.</figcaption></figure>
+<figure><img src="../img/b7.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Ed eccola: la foto dall'app, in piedi in un mondo Bedrock sul tablet.</figcaption></figure>
+<figure><img src="../img/b7b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Fai un passo indietro e guarda in alto: l'immagine intera.</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================= JAVA ============================= -->
+<section id="java" class="path"><div class="wrap">
+<h2>Java: PC e Mac</h2>
+<p class="lead">Java legge l'immagine da un piccolo file <code>.zip</code> che metti nella cartella del tuo mondo. Niente da installare.</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>Esporta da Block Art</h3>
+<p>Sotto l'immagine → <b>Esporta in Minecraft</b> → <b>Datapack (Java Edition)</b> → <b>Salva o condividi</b>. Manda il file al computer come preferisci: AirDrop, Drive, Telegram, mail.</p>
+<p class="see">Dovresti vedere: un file chiamato <code>block_art_64_10_16_datapack.zip</code> sul computer (i numeri sono la dimensione e l'ora dell'esportazione).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>Apri la cartella del tuo mondo</h3>
+<p><b>Mac:</b> nel Finder premi <span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">G</span>, incolla <code>~/Library/Application Support/minecraft/saves</code>. <b>Windows:</b> premi <span class="kbd">Win</span><span class="kbd">R</span>, incolla <code>%appdata%\.minecraft\saves</code>. Oppure, dal gioco: <b>Modifica</b> sotto il mondo → <b>Apri cartella del mondo</b>.</p>
+<p>Apri la cartella con il nome del tuo mondo e, dentro, la cartella <b>datapacks</b>. Stai creando un mondo nuovo? <b>Crea nuovo mondo</b> → <b>Pacchetti dati</b> → <b>Apri cartella pacchetti</b> apre lo stesso tipo di cartella.</p>
+<p class="see">Dovresti vedere: una cartella chiamata datapacks (può essere vuota, è normale).</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>Metti dentro lo .zip</h3>
+<p>Sposta il file in <b>datapacks</b>. Ancora zippato.</p>
+<p class="see">Dovresti vedere: lo .zip dentro datapacks.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>Attiva il pacchetto</h3>
+<p>Apri il mondo. Se hai messo il file mentre il mondo era chiuso, il pacchetto è già attivo. Se il mondo era aperto in quel momento, premi <span class="kbd">T</span> per la chat e digita queste due righe, una dopo l'altra, con il nome del tuo file nella prima:</p>
+<span class="cmd">/datapack enable "file/block_art_64_10_16_datapack.zip"</span>
+<span class="cmd">/reload</span>
+<p class="see">Dovresti vedere: “Enabled data pack …” dopo la prima riga e una breve pausa dopo la seconda.</p>
+<div class="oops"><b>Dice che il pacchetto è “incompatibile”?</b> Attivalo lo stesso, si carica: Minecraft controlla solo il numero di versione del gioco che ha scritto il file.</div>
+<div class="oops"><b>I comandi non funzionano?</b> I trucchi sono spenti per questo mondo. Pausa → <b>Apri in LAN</b> → <b>Consenti trucchi: SÌ</b> → Avvia mondo in LAN. I mondi Creativi hanno già i trucchi attivi.</div>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>Scegli il punto</h3>
+<p>Cammina fino a un terreno piatto e aperto. Premi <span class="kbd">F3</span> (Mac: <span class="kbd">fn</span><span class="kbd">F3</span>) e girati finché la riga <i>Facing</i> dice <b>south</b>. Premi di nuovo <span class="kbd">F3</span> per nascondere i numeri.</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>Digita il comando</h3>
+<p>Premi <span class="kbd">T</span> e digita il comando dell'app. In Java contiene i <b>due punti</b>:</p>
+<span class="cmd">/function blockart:art1016</span>
+<p class="see">Dovresti vedere: <b>Running function blockart:…</b> in chat e l'immagine due blocchi davanti a te.</p>
+<div class="oops"><b>“Unknown function”</b> Il passo 4 è stato saltato, o il nome è sbagliato: in Java servono i due punti, <code>/function blockart:art1016</code>, con i numeri della tua esportazione.</div>
+</div></div>
+<figure><img src="../img/j6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Il comando e l'immagine in un mondo Java su un Mac: allontanati un po' per vederla tutta.</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ COMMON ============================ -->
+<section id="spot"><div class="wrap">
+<h2>Dove compare esattamente?</h2>
+<div class="compass">
+<h3>Due blocchi davanti a te, crescendo verso l'alto e alla tua sinistra.</h3>
+<p>Girati verso sud (il sole sorge alla tua sinistra) e l'immagine sta due blocchi davanti a te, crescendo alla tua sinistra e verso l'alto: 64 blocchi di larghezza e 64 di altezza per un'immagine da 64. Piatta a terra, è stesa davanti a te allo stesso modo, con il bordo superiore più lontano. L'immagine è spessa un blocco; quelle grandi vengono piazzate parte per parte, quindi dalle qualche secondo.</p>
+</div>
+<details class="more"><summary>Voglio spostarla o ruotarla prima di piazzarla (blocco struttura)</summary>
+<p>Il blocco struttura del gioco disegna il contorno prima di piazzare e ti permette di spostare e ruotare. Prendine uno con <code>/give @s structure_block</code>, piazzalo, impostalo su <b>Carica</b>, scrivi il nome della struttura dal pacchetto (Bedrock: <code>blockart:block_art_64_10_16</code>; Java: lo stesso nome sotto <i>blockart</i>), spunta <i>Mostra riquadro</i>, spostalo con gli scostamenti, poi <b>Carica</b>. Le immagini grandi sono più strutture chiamate <i>…_0_0_0</i>, <i>…_48_0_0</i> e così via: carica ciascuna al suo scostamento.</p>
+</details>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Se qualcosa non torna</h2>
+<div class="qa">
+<details><summary>L'immagine è specchiata, o ne vedo il retro</summary><p>Guardavi da un'altra parte quando hai digitato il comando. L'immagine è rivolta a nord: va guardata da dove stavi, rivolto a sud. Mettiti davanti, oppure annulla il piazzamento ed esegui di nuovo il comando rivolto a sud (F3 su Java mostra la direzione; su Bedrock il sole sorge alla tua sinistra).</p></details>
+<details><summary>Da lontano sembra sbiadita</summary><p>È la nebbia e la sfocatura in lontananza del gioco, non l'immagine. Avvicinati, o alza la <b>Distanza di rendering</b> nelle impostazioni video. Le immagini con lo stile <b>Clean</b> reggono meglio la distanza di <b>Photo</b> con il suo dithering; prova Clean per tutto ciò che guarderai soprattutto da lontano.</p></details>
+<details><summary>Alcuni blocchi sono caduti</summary><p>Sabbia, ghiaia e polvere di cemento cadono quando un blocco sotto di loro viene rotto o piazzato. L'immagine viene piazzata tutta insieme, quindi restano, finché non costruisci o scavi proprio sotto. Lascia stare la fila sotto l'immagine, oppure usa <b>Natural</b> o <b>Colorful</b>, che evitano i blocchi che cadono.</p></details>
+<details><summary>È comparsa solo una parte dell'immagine</summary><p>Un'immagine grande viene piazzata parte per parte, e una parte atterra solo quando i suoi chunk sono caricati. Resta dov'eri per dieci secondi: la riga sopra la barra degli oggetti dice <i>Placing your picture…</i> fino all'ultima parte. Se si è fermata prima, cammina qualche blocco verso la parte mancante e aspetta: l'add-on continua a provarci.</p></details>
+<details><summary>Gioco su Xbox, PlayStation o Switch</summary><p>Le console non possono aprire file, quindi il pacchetto non si importa lì direttamente. Importalo su telefono, tablet o PC (passo 1 sopra), piazza l'immagine in un mondo, poi carica quel mondo su un Realm e unisciti al Realm dalla console.</p></details>
+<details><summary>Deve essere un mondo Creativo?</summary><p>No. Va bene qualsiasi modalità, Sopravvivenza compresa: al comando servono solo i trucchi attivi in quel mondo, e i trucchi ti costano soltanto gli obiettivi lì. Il mondo pronto è in Creativa così puoi volare intorno all'immagine.</p></details>
+<details><summary>L'esportazione è gratuita?</summary><p>La prima esportazione è gratis. Dopo, ogni esportazione è una breve pubblicità, oppure Block Art Premium senza nessuna pubblicità. Le immagini sopra i 64 blocchi per lato richiedono Premium. Tutto ciò che c'è in questa pagina funziona allo stesso modo in entrambi i casi.</p></details>
+</div>
+</div></section>
+
+<footer><div class="wrap">Block Art for Minecraft · <a href="/blockart/">Sull'app</a> · <a href="mailto:support@teamof3andd.com">support@teamof3andd.com</a><br><span style="font-size:12px">Non è un prodotto Minecraft ufficiale. Non approvato da Mojang o Microsoft né associato a loro.</span></div></footer>
+
+<script>
+function pick(p,scroll){
+  document.getElementById('world').classList.toggle('on',p==='bedrock');
+  document.getElementById('bedrock').classList.toggle('on',p==='bedrock');
+  document.getElementById('java').classList.toggle('on',p==='java');
+  document.getElementById('pickB').classList.toggle('on',p==='bedrock');
+  document.getElementById('pickJ').classList.toggle('on',p==='java');
+  try{localStorage.setItem('blockartExportPath',p)}catch(e){}
+  if(scroll!==false){document.getElementById(p==='bedrock'?'world':p).scrollIntoView({behavior:'smooth'})}
+}
+(function(){
+  var p=(location.hash==='#java')?'java':(location.hash==='#bedrock'||location.hash==='#world')?'bedrock':null;
+  if(!p){try{p=localStorage.getItem('blockartExportPath')}catch(e){}}
+  pick(p||'bedrock',false);
+})();
+</script>
+</body>
+</html>

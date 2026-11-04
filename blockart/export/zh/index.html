@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把 Block Art 的图片放进 Minecraft——分步指南</title>
+<meta name="description" content="如何把 Block Art 的图片放进 Minecraft：图片已经建好的现成世界（Bedrock），放进你自己 Bedrock 世界的附加包（手机、平板、主机、Windows），或 Java（PC 和 Mac）的数据包。每一步都配有截图。">
+<link rel="canonical" href="https://teamof3andd.com/blockart/export/zh/">
+<link rel="alternate" hreflang="en" href="https://teamof3andd.com/blockart/export/">
+<link rel="alternate" hreflang="uk" href="https://teamof3andd.com/blockart/export/uk/">
+<link rel="alternate" hreflang="de" href="https://teamof3andd.com/blockart/export/de/">
+<link rel="alternate" hreflang="es" href="https://teamof3andd.com/blockart/export/es/">
+<link rel="alternate" hreflang="fr" href="https://teamof3andd.com/blockart/export/fr/">
+<link rel="alternate" hreflang="it" href="https://teamof3andd.com/blockart/export/it/">
+<link rel="alternate" hreflang="ja" href="https://teamof3andd.com/blockart/export/ja/">
+<link rel="alternate" hreflang="ko" href="https://teamof3andd.com/blockart/export/ko/">
+<link rel="alternate" hreflang="pl" href="https://teamof3andd.com/blockart/export/pl/">
+<link rel="alternate" hreflang="pt" href="https://teamof3andd.com/blockart/export/pt/">
+<link rel="alternate" hreflang="ru" href="https://teamof3andd.com/blockart/export/ru/">
+<link rel="alternate" hreflang="tr" href="https://teamof3andd.com/blockart/export/tr/">
+<link rel="alternate" hreflang="vi" href="https://teamof3andd.com/blockart/export/vi/">
+<link rel="alternate" hreflang="zh-Hans" href="https://teamof3andd.com/blockart/export/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://teamof3andd.com/blockart/export/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://teamof3andd.com/blockart/export/">
+<link rel="icon" href="/assets/blockart_icon.png">
+<meta property="og:title" content="把 Block Art 的图片放进 Minecraft"><meta property="og:description" content="Bedrock 和 Java 都可以，无需模组：图片已经建好的现成世界，或用一条命令放进你自己的世界。"><meta property="og:image" content="https://teamof3andd.com/assets/blockart_icon.png">
+<style>
+:root{--ink:#24170f;--grey:#6b5b50;--bg:#faf6f2;--card:#fff;--line:#eee3da;--accent:#4c9a26;--accent2:#6fb63a;--dark:#2a1a10;--code:#eef3f0;--warn:#fff7e6;--warnline:#f0c36d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-weight:800;color:var(--ink)}
+nav .links a{color:var(--grey);font-weight:600;font-size:14px;margin-left:18px}
+.hero{background:linear-gradient(150deg,var(--accent) 0%,var(--accent2) 100%);color:#fff}
+.hero .wrap{padding:44px 20px 36px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.hero p{margin-top:12px;font-size:17px;max-width:600px;opacity:.95}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pick button{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-weight:700;padding:16px 14px;border-radius:14px;text-align:left;cursor:pointer;line-height:1.3}
+.pick button small{display:block;font-weight:500;opacity:.9;font-size:13px;margin-top:4px}
+.pick button.on{background:#fff;color:var(--accent);border-color:#fff}
+@media (max-width:540px){.pick{grid-template-columns:1fr}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.5px}
+section .lead{color:var(--grey);margin-top:8px;font-size:16px;max-width:640px}
+.path{display:none}.path.on{display:block}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.step .top{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.step h3{font-size:18px;line-height:1.25}
+.step p{color:var(--grey);margin-top:6px;font-size:15px}
+.step .see{margin-top:8px;font-size:14px;color:var(--ink)}
+.step .see b{color:var(--accent)}
+.step .oops{margin-top:12px;background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:10px 12px;font-size:14px;color:#5a4000}
+.step .oops b{display:block;color:#5a4000}
+figure{margin:14px 0 2px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--grey);padding:8px 10px;background:var(--card)}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:14px;white-space:nowrap}
+.cmd{display:block;background:var(--dark);color:#e8f5e9;padding:12px 14px;border-radius:10px;margin-top:10px;font-size:16px;overflow-x:auto;white-space:nowrap;user-select:all}
+.kbd{display:inline-block;border:1px solid #c9d2d8;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:13px;background:#fff}
+.compass{background:var(--dark);color:#fff;border-radius:20px;padding:22px 24px;margin-top:22px}
+.compass h3{font-size:19px}.compass p{opacity:.9;margin-top:8px}
+.qa{margin-top:22px;display:grid;gap:10px}
+.qa details,details.more{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+details.more{margin-top:18px}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.qa p,details.more p{color:var(--grey);margin-top:8px;font-size:15px}
+.langs{max-width:820px;margin:10px auto 0;padding:0 20px;font-size:13px;color:var(--grey);line-height:1.9}.langs a{color:var(--grey)}.langs b{color:var(--ink)}
+footer{padding:30px 0 50px;text-align:center;color:var(--grey);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/">Team of 3&amp;D</a><div class="links"><a href="/blockart/">Block Art</a><a href="/blockart/privacy-policy/">隐私</a></div></div></nav>
+<div class="langs"><a href="/blockart/export/">English</a> · <a href="/blockart/export/uk/">Українська</a> · <a href="/blockart/export/de/">Deutsch</a> · <a href="/blockart/export/es/">Español</a> · <a href="/blockart/export/fr/">Français</a> · <a href="/blockart/export/it/">Italiano</a> · <a href="/blockart/export/ja/">日本語</a> · <a href="/blockart/export/ko/">한국어</a> · <a href="/blockart/export/pl/">Polski</a> · <a href="/blockart/export/pt/">Português</a> · <a href="/blockart/export/ru/">Русский</a> · <a href="/blockart/export/tr/">Türkçe</a> · <a href="/blockart/export/vi/">Tiếng Việt</a> · <b>简体中文</b> · <a href="/blockart/export/zh-hant/">繁體中文</a></div>
+
+<header class="hero"><div class="wrap">
+<h1>你的照片，放进你自己的世界</h1>
+<p>只需几步，每步只做一件事。用现成世界，打开时图片就已经立在那里；或者输入一条命令，把图片放进你正在玩的世界。</p>
+<div class="pick">
+<button id="pickB" onclick="pick('bedrock')">我在手机、平板、主机或 Windows 上玩<small>那是 Minecraft <b>Bedrock</b>，应用商店里的那个。</small></button>
+<button id="pickJ" onclick="pick('java')">我在 PC 或 Mac 上通过启动器玩<small>那是 Minecraft <b>Java</b>。</small></button>
+</div>
+</div></header>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about"><div class="wrap">
+<h2>导出是做什么的</h2>
+<p class="lead">Block Art 会把屏幕上的图片变成游戏能读懂的文件。你在 Minecraft 里打开这个文件，同样的图片就会一块一块地立在那里。</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>按钮在哪里</h3>
+<p>图片下方 → <b>导出到 Minecraft</b>。任何图片都行，应用能建的任何尺寸都可以。</p>
+</div></div>
+<figure><img src="../img/b0.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>导出面板：先选图片怎么立，再选要生成的文件。</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>我玩的是哪个版本？</h3>
+<p>如果你是从 App Store、Google Play、Microsoft Store 安装的 Minecraft，或者在 Xbox、PlayStation、Switch 上玩，就是 <b>Bedrock</b>。如果你在 PC 或 Mac 上通过 Minecraft Launcher 启动，就是 <b>Java</b>。不确定？启动器上用大字写着 <i>Java Edition</i>。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>你会得到什么</h3>
+<p><b>Bedrock：</b> 要么是 <b>现成世界</b>，一个以 <code>.mcworld</code> 结尾的文件，打开就是一个新世界，图片已经建在里面；要么是 <b>附加包</b>，一个以 <code>.mcpack</code> 结尾的文件，把图片放进你已有的世界。<b>Java：</b> 一个 <b>数据包</b>，放进你世界 datapacks 文件夹的 <code>.zip</code>。</p>
+<p>导出前应用会显示尺寸：每边 32 到 256 格。大图片会在同一个文件里切成几部分；附加包会在几秒钟内把它们一部分一部分放好——放置期间快捷栏上方会显示 <i>Placing your picture…</i>（正在放置你的图片）。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>竖立成墙还是平铺在地上</h3>
+<p><b>竖立成墙：</b> 图片竖直立起，一格厚，正面朝向你。</p>
+<p><b>平铺在地上：</b> 图片像地图画一样平躺在地上，上边缘离你最远。</p>
+<p>在导出面板里选择；就是三个文件选项上方的那个开关。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>它落在哪里</h3>
+<p>你输入命令时所站的位置。图片从你前方两格处开始，向上、向你的左侧延伸，所以先面朝南。更多细节和预览确切位置的方法在本页底部。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">?</div><div>
+<h3>可以导出几次？</h3>
+<p>第一次导出免费。之后每次导出要么看一段短广告，要么使用 Block Art Premium——超过 64 格的图片始终需要 Premium。本页上的所有步骤对两者都一样。</p>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ========================= READY WORLD ========================= -->
+<section id="world" class="path"><div class="wrap">
+<h2>Bedrock 最简单的方法：现成世界</h2>
+<p class="lead">Block Art 会创建一个全新的平坦创造模式世界，你的图片已经立在里面。不用输入命令，也不用打开任何设置，你自己的世界完全不受影响。</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>选择“现成世界”</h3>
+<p>图片下方 → <b>导出到 Minecraft</b> → 第一个选项 <b>现成世界（Bedrock）</b>。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>墙还是地面</h3>
+<p>选项上方的开关决定图片怎么立：<b>竖立成墙</b>，竖直立起、正面朝向你；或者 <b>平铺在地上</b>，像地图画一样。</p>
+<p>每个世界都以图片的尺寸和你制作的时间命名，如 <i>Block Art 64 · 10:16</i>，所以两次导出在游戏列表里绝不会看起来一样。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>把世界导入游戏</h3>
+<p>接下来因设备而异：</p>
+<p><b>Android 手机或平板：</b> Minecraft 会自动打开并导入世界。为此游戏会重启一次——这是正常的。</p>
+<p><b>iPhone 或 iPad：</b> 会弹出分享面板。选择 <b>Minecraft</b>。如果列表里没有，选择 <b>存储到“文件”</b>，然后打开“文件”应用并点击该文件。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>打开世界</h3>
+<p>在 Minecraft 里点 <b>游玩</b>。你现在在 <b>世界</b> 标签页。</p>
+<p>点新世界。在游戏加载地面的几秒钟里，快捷栏上方会显示 <b>Placing your picture…</b>（正在放置你的图片）；然后图片就立在你面前，镜头会转向它。</p>
+<p class="see">你应该看到：图片就在你眼前，图片很高时你脚下会有一个小观景台。这是创造模式：可以绕着飞，也可以走到它跟前。</p>
+<div class="oops"><b>这个世界的成就是关闭的。</b> 那里开启了作弊，而 Minecraft 在开了作弊的世界里不给成就。这就是代价，也正因如此，如果你在意成就，你自己的世界更适合用下面的附加包。</div>
+</div></div>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ BEDROCK ============================ -->
+<section id="bedrock" class="path"><div class="wrap">
+<h2>Bedrock：你自己的世界（手机、平板、主机、Windows）</h2>
+<p class="lead"><b>附加包：</b> 把图片放进你已有的世界。步骤多一些：在那个世界开启作弊，然后输入一条命令。</p>
+<p class="lead">每一步就是一个画面。每步下面的那行字说明成功后你应该看到什么。图片来自 Android 平板；手机、iPhone 和 Windows 上看起来一样。</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>从 Block Art 导出</h3>
+<p>图片下方 → <b>导出到 Minecraft</b> → <b>附加包（Bedrock）</b>。面板会显示四个步骤和命令；点 <b>在 Minecraft 中打开</b>。</p>
+<p>然后把文件送进游戏——这是唯一一个因设备而异的步骤：</p>
+<p><b>Android 手机或平板：</b> Minecraft 会自动打开并导入包。</p>
+<p><b>iPhone 或 iPad：</b> 会弹出分享面板。选择 <b>Minecraft</b>。如果列表里没有，选择 <b>存储到“文件”</b>，然后打开“文件”应用并点击该文件。</p>
+<p><b>Windows 10/11（Microsoft Store 版 Bedrock）：</b> 把文件发到电脑上（邮件、OneDrive、数据线），双击它。Minecraft 会启动并导入。</p>
+<p><b>Xbox、PlayStation、Switch：</b> 主机无法打开文件。先在手机或 PC 上导入包，在那里把图片放进一个世界，再通过 Realm 把那个世界带到主机上。</p>
+<p class="see">你应该看到：Minecraft 顶部显示 <b>导入已开始…</b>，然后是 <b>导入成功</b>。</p>
+<div class="oops"><b>没有任何反应，或者文件在别的地方打开了？</b> 把文件发给自己（Telegram、Drive、邮件），在设备上打开，长按 → <i>用其他应用打开</i> → <b>Minecraft</b>。在 Android 上也可以打开 <b>文件</b> 应用，在“下载”里找到 .mcpack 并点击它。</div>
+</div></div>
+<figure><img src="../img/b1.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>步骤和你在第 6 步要输入的命令。Block Art 会帮你复制命令，但游戏的聊天没有粘贴——需要手动输入。</figcaption></figure>
+<figure><img src="../img/b1b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>“导入已开始…”——Minecraft 正在读取包。</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>进入你的世界列表</h3>
+<p>在 Minecraft 里点 <b>游玩</b>。你现在在 <b>世界</b> 标签页。</p>
+<p>新世界：<b>新建</b> → <b>创建新世界</b>。已有世界：点名字旁边的 <b>铅笔</b>——不是名字本身。</p>
+<p class="see">你应该看到：世界设置，左侧有一列分区（常规、高级、多人游戏、作弊、资源包、行为包……）。</p>
+</div></div>
+<figure><img src="../img/b2.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>铅笔会打开已有世界的设置。</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>开启作弊</h3>
+<p>左侧列表 → <b>作弊</b> → 打开 <b>作弊</b>（旧版本里它在 <b>游戏</b> 下，叫 <i>启用作弊</i>）。游戏会警告这个世界的成就将被关闭——这就是代价。</p>
+<p class="see">你应该看到：作弊开关是绿色的。（只有“成就已禁用”还不够——创造模式世界在作弊关闭时也会这样显示。）</p>
+</div></div>
+<figure><img src="../img/b3.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>编辑世界 → 作弊 → 开关已打开。</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>为这个世界启用包</h3>
+<p>左侧列表 → <b>行为包</b> → 打开 <b>可用</b> 标签页 → 滚动到最底下 → 带有你图片名字的包（<i>Block Art 64 · 10:16</i>）→ <b>启用</b>。</p>
+<p>如果游戏警告 <i>叠加多个附加包</i> 或者问 <i>更新世界？</i>，选择 <b>知道了</b> / <b>仍然添加包</b>——它只是提醒世界里会出现不是它自己生成的东西。</p>
+<p class="see">你应该看到：一条小提示“……已启用”，并且包列在 <b>已启用</b> 下。</p>
+<div class="oops"><b>没有“启用”按钮？</b> 你正在一个运行中的世界里——那个界面只是<i>显示</i>包。退出世界（暂停 → 保存并退出），然后通过世界名字旁边的铅笔回来。</div>
+</div></div>
+<figure><img src="../img/b4.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>编辑世界 → 行为包 → 可用：图片的包在最底下，右侧是“启用”。</figcaption></figure>
+<figure><img src="../img/b4b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>点“启用”后，包就在“已启用”里。</figcaption></figure>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>进入世界，选好位置</h3>
+<p>点 <b>创建</b>（新世界）或 <b>游玩</b>（已有世界）。走到一块平坦开阔的地面。转身，让日出时太阳在你的<b>左边</b>——那就是面朝南。图片会立在你前方两格处，向你的左侧和上方延伸，64 格的图片就是 64 格。</p>
+<p class="see">你应该看到：前方有一块平地，至少和图片一样宽（应用显示过尺寸，例如 64 × 64）。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>输入命令</h3>
+<p>点屏幕顶部的 <b>对话气泡</b> 打开聊天。Minecraft 的聊天没有粘贴，所以手动输入命令——是<b>用空格隔开的两个词</b>，第二个词是应用显示的名字：</p>
+<span class="cmd">/function art1016</span>
+<p>点发送。图片立刻出现；大图片会在几秒钟内一部分一部分长出来。</p>
+<p class="see">你应该看到：聊天里出现 <b>Successfully executed 2 function entries</b>，然后快捷栏上方显示 <b>Your picture is built! Step back and look up.</b>（你的图片建好了！退后抬头看）——图片就在你前方两格处。</p>
+<div class="oops"><b>“Incorrect permission level for command: function”</b> 作弊已开启，但你的玩家还不是管理员。暂停 → <b>社交</b>（右上角）→ 点自己的名字 → <b>管理员</b>。</div>
+<div class="oops"><b>“Unknown command: art1016”</b> 少了 <code>function</code> 这个词——触屏键盘上很容易漏掉。是两个词：<code>/function art1016</code>。</div>
+<div class="oops"><b>“Cheats aren't enabled in this world”</b> 第 3 步没做：暂停 → 设置 → 左侧列表里的 <b>作弊</b> → 打开。只开创造模式并不会开启作弊。</div>
+<div class="oops"><b>你输入的内容变成了聊天消息</b> 开头的斜杠丢了。命令以 <code>/</code> 开头——手机键盘上它在 <b>123</b> 或 <b>!#1</b> 里。</div>
+<div class="oops"><b>“Unknown function”</b> 这个世界没做第 4 步，或者你在另一个世界里。名字就是应用显示的那个，<i>art</i> 加上导出的时间：<code>/function art1016</code>。</div>
+</div></div>
+<figure><img src="../img/b6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>聊天：function 这个词、一个空格、应用显示的名字。</figcaption></figure>
+<figure><img src="../img/b7.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>就是它——应用里的照片，立在平板的 Bedrock 世界里。</figcaption></figure>
+<figure><img src="../img/b7b.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>退后抬头看：整张图片。</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================= JAVA ============================= -->
+<section id="java" class="path"><div class="wrap">
+<h2>Java：PC 和 Mac</h2>
+<p class="lead">Java 从一个放进你世界文件夹的小 <code>.zip</code> 文件里读取图片。不用安装任何东西。</p>
+<div class="steps">
+
+<div class="step"><div class="top"><div class="n">1</div><div>
+<h3>从 Block Art 导出</h3>
+<p>图片下方 → <b>导出到 Minecraft</b> → <b>数据包（Java 版）</b> → <b>保存或分享</b>。用任何方式把文件发到电脑上：AirDrop、Drive、Telegram、邮件。</p>
+<p class="see">你应该看到：电脑上有一个叫 <code>block_art_64_10_16_datapack.zip</code> 的文件（数字是尺寸和你导出的时间）。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">2</div><div>
+<h3>打开你的世界文件夹</h3>
+<p><b>Mac：</b> 在访达里按 <span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">G</span>，粘贴 <code>~/Library/Application Support/minecraft/saves</code>。<b>Windows：</b> 按 <span class="kbd">Win</span><span class="kbd">R</span>，粘贴 <code>%appdata%\.minecraft\saves</code>。或者在游戏里：世界下方的 <b>编辑</b> → <b>打开世界文件夹</b>。</p>
+<p>打开以你世界命名的文件夹，再打开里面的 <b>datapacks</b> 文件夹。要新建世界？<b>创建新世界</b> → <b>数据包</b> → <b>打开数据包文件夹</b> 打开的是同一种文件夹。</p>
+<p class="see">你应该看到：一个名为 datapacks 的文件夹（可能是空的，这很正常）。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">3</div><div>
+<h3>把 .zip 放进去</h3>
+<p>把文件移到 <b>datapacks</b> 里。保持压缩状态。</p>
+<p class="see">你应该看到：.zip 已经在 datapacks 里面。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">4</div><div>
+<h3>启用包</h3>
+<p>打开这个世界。如果你是在世界关闭时放入文件的，包已经启用了。如果当时世界是打开的，按 <span class="kbd">T</span> 打开聊天，依次输入下面两行，第一行用你自己的文件名：</p>
+<span class="cmd">/datapack enable "file/block_art_64_10_16_datapack.zip"</span>
+<span class="cmd">/reload</span>
+<p class="see">你应该看到：第一行之后出现“Enabled data pack …”，第二行之后有短暂的停顿。</p>
+<div class="oops"><b>提示包“不兼容”？</b> 照样启用，它能加载：Minecraft 只是检查写入该文件的游戏版本号。</div>
+<div class="oops"><b>命令不起作用？</b> 这个世界关闭了作弊。暂停 → <b>对局域网开放</b> → <b>允许作弊：开</b> → 创建局域网世界。创造模式世界已经开启了作弊。</div>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">5</div><div>
+<h3>选好位置</h3>
+<p>走到一块平坦开阔的地面。按 <span class="kbd">F3</span>（Mac：<span class="kbd">fn</span><span class="kbd">F3</span>），转身直到 <i>Facing</i> 那一行显示 <b>south</b>。再按一次 <span class="kbd">F3</span> 隐藏这些数字。</p>
+</div></div>
+</div>
+
+<div class="step"><div class="top"><div class="n">6</div><div>
+<h3>输入命令</h3>
+<p>按 <span class="kbd">T</span>，输入应用里的命令。Java 里它带有一个<b>冒号</b>：</p>
+<span class="cmd">/function blockart:art1016</span>
+<p class="see">你应该看到：聊天里出现 <b>Running function blockart:…</b>，图片就在你前方两格处。</p>
+<div class="oops"><b>“Unknown function”</b> 跳过了第 4 步，或者名字不对：Java 需要冒号——<code>/function blockart:art1016</code>，数字用你自己导出的那个。</div>
+</div></div>
+<figure><img src="../img/j6.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Mac 上 Java 世界里的命令和图片——稍微退后一点才能看全。</figcaption></figure>
+</div>
+
+</div>
+</div></section>
+
+<!-- ============================ COMMON ============================ -->
+<section id="spot"><div class="wrap">
+<h2>它到底出现在哪里？</h2>
+<div class="compass">
+<h3>在你前方两格处，向上、向你的左侧延伸。</h3>
+<p>面朝南（太阳从你左边升起），图片就立在你前方两格处，向你的左侧和上方延伸——64 格的图片就是 64 格宽、64 格高。平铺在地上时，它同样铺在你前方，上边缘离你最远。图片只有一格厚；大图片会一部分一部分地放置，所以请等几秒钟。</p>
+</div>
+<details class="more"><summary>我想在放置前移动或旋转它（结构方块）</summary>
+<p>游戏自带的结构方块会在放置前画出轮廓，还能让你微调位置和旋转。用 <code>/give @s structure_block</code> 获得一个，放下它，设为 <b>加载</b>，输入包里的结构名字（Bedrock：<code>blockart:block_art_64_10_16</code>；Java：<i>blockart</i> 下的同一个名字），勾选 <i>显示边界框</i>，用偏移移动它，然后点 <b>加载</b>。大图片是几个结构，名为 <i>…_0_0_0</i>、<i>…_48_0_0</i> 等等：按各自的偏移逐个加载。</p>
+</details>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>如果哪里不对劲</h2>
+<div class="qa">
+<details><summary>图片是镜像的，或者我看到的是背面</summary><p>你输入命令时面朝的是别的方向。图片正面朝北——它是设计成从你当时站的位置、面朝南看的。站到它前面去，或者撤销放置，面朝南再运行一次命令（Java 上 F3 会显示方向；Bedrock 上太阳从你左边升起）。</p></details>
+<details><summary>从远处看它发白、不清楚</summary><p>那是游戏的雾和远处的模糊效果，不是图片的问题。走近一些，或者在视频设置里调高 <b>渲染距离</b>。<b>Clean</b> 风格的图片比带抖动的 <b>Photo</b> 更耐远看；主要从远处看的图片可以试试 Clean。</p></details>
+<details><summary>有些方块掉下来了</summary><p>沙子、沙砾和混凝土粉末在它们下面的方块被破坏或放置时会掉落。图片是一次性放好的，所以它们会留在原地——直到你正好在它们下面建造或挖掘。别动图片下面那一排，或者使用 <b>Natural</b> 或 <b>Colorful</b>，它们不会用会掉落的方块。</p></details>
+<details><summary>只出现了图片的一部分</summary><p>大图片是一部分一部分放置的，而每一部分只有在它所在的区块加载后才会落下。在原地站上十秒钟——快捷栏上方会一直显示 <i>Placing your picture…</i>，直到最后一部分放好。如果中途停住了，朝缺失的那部分走几格再等等：附加包会一直重试。</p></details>
+<details><summary>我在 Xbox、PlayStation 或 Switch 上玩</summary><p>主机无法打开文件，所以包不能直接导入到主机上。在手机、平板或 PC 上导入（上面的第 1 步），把图片放进一个世界，然后把那个世界上传到 Realm，再从主机加入该 Realm。</p></details>
+<details><summary>必须是创造模式世界吗？</summary><p>不用。任何游戏模式都可以，包括生存——命令唯一需要的是这个世界开启了作弊，而作弊只会让你失去这个世界里的成就。现成世界是创造模式，这样你可以绕着图片飞。</p></details>
+<details><summary>导出免费吗？</summary><p>第一次导出免费。之后每次导出要么看一段短广告，要么使用完全没有广告的 Block Art Premium。每边超过 64 格的图片需要 Premium。本页上的所有步骤对两者都一样。</p></details>
+</div>
+</div></section>
+
+<footer><div class="wrap">Block Art for Minecraft · <a href="/blockart/">关于应用</a> · <a href="mailto:support@teamof3andd.com">support@teamof3andd.com</a><br><span style="font-size:12px">非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与其无关联。</span></div></footer>
+
+<script>
+function pick(p,scroll){
+  document.getElementById('world').classList.toggle('on',p==='bedrock');
+  document.getElementById('bedrock').classList.toggle('on',p==='bedrock');
+  document.getElementById('java').classList.toggle('on',p==='java');
+  document.getElementById('pickB').classList.toggle('on',p==='bedrock');
+  document.getElementById('pickJ').classList.toggle('on',p==='java');
+  try{localStorage.setItem('blockartExportPath',p)}catch(e){}
+  if(scroll!==false){document.getElementById(p==='bedrock'?'world':p).scrollIntoView({behavior:'smooth'})}
+}
+(function(){
+  var p=(location.hash==='#java')?'java':(location.hash==='#bedrock'||location.hash==='#world')?'bedrock':null;
+  if(!p){try{p=localStorage.getItem('blockartExportPath')}catch(e){}}
+  pick(p||'bedrock',false);
+})();
+</script>
+</body>
+</html>
